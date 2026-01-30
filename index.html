@@ -348,7 +348,7 @@
 <footer id="contact">
   <h3>Contact Spark IT Training Institute</h3>
   <p>Email: info@spark3e.com | Phone: +91-9049986158</p>
-  <form>
+  <form id="enquiryForm">
     <input type="text" placeholder="Your Name" required />
     <input type="email" placeholder="Your Email" required />
     <input type="text" placeholder="Your Phone" required />
@@ -369,6 +369,12 @@
         card.classList.add('show');
       }
     });
+  });
+
+  // Redirect to Thank You page after form submit
+  document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // stop default form submit
+    window.location.href = "thankyou.html";
   });
 </script>
 
