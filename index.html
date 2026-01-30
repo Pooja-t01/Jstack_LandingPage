@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>JStack Course in India | Spark IT Training Institute</title>
+  <meta name="description" content="Join the best JStack Developer course in India. Learn Core Java, Advanced Java, Spring Boot, Hibernate, AWS Cloud, DevOps & AI-powered Java development." />
+  <meta name="keywords" content="JStack Course, Java Developer Training, Spring Boot Course, Hibernate Training, AWS Java, DevOps for JStack Java Developer India" />
+  <meta name="author" content="Spark IT Training Institute" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* --- General Styles --- */
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.7; color: #222; }
+    section { padding: 70px 60px; }
+    .gray { background: #f6f7f9; }
+    h3 { font-size: 30px; margin-bottom: 25px; }
+    
+    /* --- Header & Nav --- */
+    header { background: #0b2c3d; color: #fff; padding: 18px 60px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    nav a { color: #fff; margin-left: 22px; text-decoration: none; font-size: 14px; }
+
+    /* --- Hero Section --- */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97');
+      background-size: cover; color: #fff; padding: 90px 60px;
+    }
+    .hero h2 { font-size: 42px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; max-width: 780px; }
+    .hero-features { display: flex; gap: 40px; margin-top: 30px; }
+    .hero-features div { font-size: 15px; text-align: center; }
+    .hero-features i { font-size: 28px; color: #ff9800; margin-bottom: 6px; }
+    .btn { display: inline-block; background: #ff9800; color: #000; padding: 14px 28px; margin-top: 25px; text-decoration: none; font-weight: 600; border-radius: 4px; }
+
+    /* --- Grid System --- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px 0; }
+    
+    /* --- Cards (Course Highlights) - UPDATED TO MATCH STATS --- */
+    .card {
+      background: #fff; 
+      padding: 20px; 
+      border: 1px solid #e0e0e0; 
+      border-radius: 10px;
+      position: relative; 
+      transition: all 0.3s ease; /* Smooth transition for everything */
+      text-align: center; /* UPDATED: Center text like stats section */
+      cursor: default;
+    }
+    
+    /* Hover effect matches Placement Stats (Scale 1.1 + Shadow) */
+    .card:hover { 
+      transform: scale(1.1); 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+      z-index: 10; 
+      border-color: transparent;
+    }
+    
+    .card .icon { 
+      font-size: 36px; 
+      margin-bottom: 12px; 
+      color: #ff9800; 
+      transition: all 0.3s ease; /* Smooth color change */
+      display: inline-block;
+    }
+
+    .card h4 { margin-top: 0; margin-bottom: 10px; }
+
+    /* UPDATED: Icon turns blue and grows on hover (Just like stats) */
+    .card:hover .icon {
+      transform: scale(1.2);
+      color: #2563eb; 
+    }
+
+    /* --- Stats Section --- */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+    
+    .stats div { padding: 20px; border-radius: 10px; transition: all 0.3s ease; cursor: default; }
+    .stats div:hover { transform: scale(1.1); box-shadow: 0 10px 25px rgba(0,0,0,0.1); background-color: #ffffff; z-index: 1; }
+    
+    .stats i { font-size: 36px; color: #ff9800; transition: all 0.3s ease; }
+    .stats div:hover i { transform: scale(1.2); color: #2563eb; }
+    .stats h4 { font-size: 32px; margin: 10px 0 0; }
+
+    /* --- Logo Marquee Animation --- */
+    .marquee-container { width: 100%; overflow: hidden; white-space: nowrap; position: relative; }
+    .logos-track { display: inline-block; animation: scroll 30s linear infinite; }
+    .logos-track:hover { animation-play-state: paused; }
+    
+    .logos-track img {
+      height: 50px; margin: 0 30px; vertical-align: middle; transition: transform 0.3s ease;
+    }
+    .logos-track img:hover { transform: scale(1.1); }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+    /* ========================= */
+    /* OUR PLACED STUDENTS */
+    /* ========================= */
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .student-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+
+    .student-card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .student-card img {
+      width: 100%;
+      height: 295px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .student-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .student-card h4 {
+      margin: 15px 0 5px;
+      font-size: 18px;
+    }
+
+    .student-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* --- FAQ & Footer --- */
+    .faq details { background: #fff; padding: 20px; margin-bottom: 12px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.06); cursor: pointer; }
+    .cta { background: #0b2c3d; color: #fff; text-align: center; }
+    footer { background: #111; color: #ccc; padding: 50px 60px; }
+    footer input, footer button { width: 100%; padding: 12px; margin-top: 10px; box-sizing: border-box; }
+    footer button { background: #ff9800; border: none; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Spark IT Training Institute</h1>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#features">Why Us</a>
+    <a href="#placement">Placements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>JStack Developer Course in India</h2>
+  <p>Become a job-ready JStack Developer with hands-on training in Core Java, Spring Boot, Hibernate, AWS Cloud, DevOps & AI-powered development.</p>
+  <div class="hero-features">
+    <div><i class="fa-solid fa-laptop-code"></i><br>Real-World Projects</div>
+    <div><i class="fa-solid fa-certificate"></i><br>Industry Certification</div>
+    <div><i class="fa-solid fa-briefcase"></i><br>Placement Assistance</div>
+  </div>
+  <a class="btn" href="#contact">Enroll for Free Counselling</a>
+</section>
+
+<section id="overview">
+  <h3>About JStack Course</h3>
+  <p>This JStack Developer course is designed for freshers and working professionals who want to build scalable web applications using modern Java technologies.</p>
+  <ul>
+    <li>Beginner to Advanced Level Training</li>
+    <li>Hands-on Coding & Live Projects</li>
+    <li>Industry-Oriented Curriculum</li>
+    <li>Certification & Career Support</li>
+  </ul>
+</section>
+
+<section class="gray">
+  <h3>Course Highlights</h3>
+  <div class="grid">
+    <div class="card"><div class="icon"><i class="fa-solid fa-clock"></i></div><h4>9 Months</h4><p>Job-Focused Training</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-code"></i></div><h4>Java Mastery</h4><p>Core to Advanced Java</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-database"></i></div><h4>Backend</h4><p>Database & API Development</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-cloud"></i></div><h4>AWS Cloud</h4><p>Deployment & Management</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-gears"></i></div><h4>DevOps</h4><p>CI/CD & Containerization</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-user-tie"></i></div><h4>Placement</h4><p>Interview & Resume Prep</p></div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <h3>JStack Course Curriculum</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Core Java</h4>
+      <p>OOPs, Collections, Exception Handling, Multithreading, Java 8+</p>
+    </div>
+    <div class="card">
+      <h4>Advanced Java</h4>
+      <p>JDBC, Servlets, JSP, MVC Architecture</p>
+    </div>
+    <div class="card">
+      <h4>Spring Boot</h4>
+      <p>REST APIs, Microservices, Security, JPA</p>
+    </div>
+    <div class="card">
+      <h4>Hibernate</h4>
+      <p>ORM, HQL, Entity Mapping, Performance Tuning</p>
+    </div>
+    <div class="card">
+      <h4>DevOps Engineering</h4>
+      <p>Git, GitHub, CI/CD, Docker, Basics of Kubernetes</p>
+    </div>
+    <div class="card">
+      <h4>AWS Cloud Engineering</h4>
+      <p>EC2, S3, RDS, IAM, Deployment of Java Apps</p>
+    </div>
+    <div class="card">
+      <h4>AI-Powered Development</h4>
+      <p>Using AI tools for coding, debugging & optimization</p>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="gray">
+  <h3>Why Choose Spark IT?</h3>
+  <ul>
+    <li>Trainers with real industry experience</li>
+    <li>Project-based JStack learning</li>
+    <li>Resume building & mock interviews</li>
+    <li>Affordable fees with EMI options</li>
+    <li>Lifetime technical support</li>
+  </ul>
+</section>
+
+<section id="placement">
+  <h3>Placement Statistics</h3>
+  <div class="stats">
+    <div><i class="fa-solid fa-users"></i><h4>5,000+</h4><p>Students Trained</p></div>
+    <div><i class="fa-solid fa-briefcase"></i><h4>650+</h4><p>Placements</p></div>
+    <div><i class="fa-solid fa-award"></i><h4>13+</h4><p>Years Experience</p></div>
+    <div><i class="fa-solid fa-money-bill-wave"></i><h4>12 LPA</h4><p>Highest Package</p></div>
+  </div>
+</section>
+
+<!-- ========================= -->
+<!-- OUR PLACED STUDENTS -->
+<!-- ========================= -->
+
+<section id="students" class="gray">
+  <h3>Our Placed Students</h3>
+  <p style="max-width:800px;">
+    Meet some of our successful JStack students who are now working in top IT companies.
+  </p>
+
+  <div class="students-grid">
+    <div class="student-card">
+      <img src="./Avishkar Shinde -1.png" alt="Student 1">
+      <h4>Avishkar Shinde</h4>
+      <p>Java Developer</p>
+    </div>
+
+    <div class="student-card">
+      <img src="./Prajwal Chordiya.png" alt="Student 2">
+      <h4>Prajwal Chordiya</h4>
+      <p>Java Fullstack Developer</p>
+    </div>
+
+    <div class="student-card">
+      <img src="./Yuvraj.png" alt="Student 3">
+      <h4>Yuvraj Nanware</h4>
+      <p>Java Developer</p>
+    </div>
+  </div>
+</section>
+
+<section class="gray">
+  <h3>Our Students Work At Top Companies</h3>
+  <p style="max-width:800px; margin-bottom:30px;">
+    Our JStack Developers are successfully placed in leading IT companies and MNCs across India.
+  </p>
+  
+  <div class="marquee-container">
+    <div class="logos-track">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Persistent_Systems_Logo.svg" alt="Persistent Systems" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Logo_BMC_Software.png" alt="BMC Software" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/L%26T_Infotech_logo.jpg" alt="L&T Infotech" />
+      
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Persistent_Systems_Logo.svg" alt="Persistent Systems" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg" alt="Accenture" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Logo_BMC_Software.png" alt="BMC Software" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/L%26T_Infotech_logo.jpg" alt="L&T Infotech" />
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h3>Frequently Asked Questions</h3>
+  <details><summary>Who can join this JStack course?</summary><p>Freshers, graduates and working professionals from any background.</p></details>
+  <details><summary>Is coding experience required?</summary><p>No. We start from Core Java basics.</p></details>
+  <details><summary>Do you provide placement support?</summary><p>Yes, with resume, mock interviews and referrals.</p></details>
+  <details><summary>Will I get certification?</summary><p>Yes, industry-recognized certification is provided.</p></details>
+</section>
+
+<section class="cta">
+  <h3>Start Your JStack Career Today</h3>
+  <p>Join the best JStack Developer training program in India.</p>
+  <a class="btn" href="#contact">Book Free Demo Session</a>
+</section>
+
+<footer id="contact">
+  <h3>Contact Spark IT Training Institute</h3>
+  <p>Email: info@sparkitinstitute.com | Phone: +91-XXXXXXXXXX</p>
+  <form>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <input type="text" placeholder="Your Phone" required />
+    <button type="submit">Request Call Back</button>
+  </form>
+  <p style="margin-top:20px; font-size:13px;">© 2026 Spark IT Training Institute. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Scroll animation for placed students
+  const cards = document.querySelectorAll('.student-card');
+
+  window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight - 100;
+    cards.forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      if (top < trigger) {
+        card.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
